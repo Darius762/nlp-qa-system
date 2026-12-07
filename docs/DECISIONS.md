@@ -62,6 +62,11 @@ Jurnal de decizii. Format: data — decizie — motiv — alternative respinse.
 - **Motiv:** abordarea din DrQA (Chen et al., 2017); pe CPU evaluarea costa ~4 s/intrebare la k=10, deci 500 de intrebari (~30 min) e un compromis rezonabil; limita superioara pe acelasi subset separa erorile retriever-ului de cele ale reader-ului.
 - **Alternative respinse:** combinatie ponderata scor retriever + scor reader (necesita tuning, de incercat ca imbunatatire); evaluare pe tot setul local (~12 h pe CPU).
 
+## 2026-11-02 — Demo Gradio: incarcare lenesa si baseline inclus
+- **Decizie:** la pornire se construieste doar indexul BM25; reader-ele si baseline-ul se incarca la prima folosire (`lru_cache`) si raman in memorie. Baseline-ul apare ca a treia optiune in tab-ul "Pasaj dat". Demo-ul porneste cu `python -m app.app` (am adaugat `app/__init__.py`). Exemplele open-domain sunt alese dintre intrebarile la care sistemul raspunde corect; erorile gasite sunt notate pentru analiza erorilor.
+- **Motiv:** pornire rapida pe orice laptop (BERT-base inseamna 420 MB de descarcat, baseline-ul ~30 s de fit TF-IDF); comparatia baseline vs BERT pe aceeasi intrebare e utila la prezentare.
+- **Alternative respinse:** incarcarea tuturor modelelor la pornire (~3 min la prima rulare); demo separat pentru baseline.
+
 ## 2026-10-27 — Checkpoint-urile intermediare de pe HF Hub nu mai sunt necesare
 - **Decizie:** folderul `last-checkpoint/` din `dariurs/distilbert-base-uncased-squad` si `dariurs/bert-base-uncased-squad` poate fi sters.
 - **Motiv:** contine doar starea pentru reluarea antrenarii (optimizer, scheduler, rng); antrenarea s-a terminat, modelul final e in radacina repo-ului si din el se incarca tot (`QAReader`, demo). Repo-ul devine mai mic pentru descarcare.

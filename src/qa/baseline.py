@@ -64,6 +64,13 @@ class SentenceBaseline:
         return {"answer": sentence, "start": start, "sentence": ranking[0], "method": "sentence"}
 
 
+def build_baseline(cache_dir="data/hf_cache", spacy_model="en_core_web_sm", top_sentences=1):
+    train_paragraphs, _ = build_corpus(load_squad("train", cache_dir=cache_dir))
+    vectorizer, n_sentences = fit_vectorizer(p["text"] for p in train_paragraphs)
+    nlp = spacy.load(spacy_model, disable=["lemmatizer"])
+    return SentenceBaseline(vectorizer, top_sentences), nlp, n_sentences
+
+
 def sentence_contains_answer(context, sentence_index, answer_starts):
     start, end, _ = split_sentences(context)[sentence_index]
     return any(start <= s < end for s in answer_starts)
@@ -85,17 +92,14 @@ def main():
     args = parse_args()
     t0 = time.time()
 
-    train_paragraphs, _ = build_corpus(load_squad("train", cache_dir=args.cache_dir))
-    vectorizer, n_sentences = fit_vectorizer(p["text"] for p in train_paragraphs)
-    print(f"tf-idf fit on {n_sentences} train sentences, vocab {len(vectorizer.vocabulary_)} ({time.time() - t0:.0f}s)")
+    baseline, nlp, n_sentences = build_baseline(args.cache_dir, args.spacy_model, args.top_sentences)
+    print(f"tf-idf fit on {n_sentences} train sentences, vocab {len(baseline.vectorizer.vocabulary_)} ({time.time() - t0:.0f}s)")
 
     dataset = load_squad(args.split, args.n_samples, args.seed, args.cache_dir)
     paragraphs, question_to_paragraph = build_corpus(dataset)
-    nlp = spacy.load(args.spacy_model, disable=["lemmatizer"])
     docs = dict(zip((p["paragraph_id"] for p in paragraphs), nlp.pipe((p["text"] for p in paragraphs), batch_size=64)))
     print(f"spacy on {len(paragraphs)} paragraphs ({time.time() - t0:.0f}s)")
 
-    baseline = SentenceBaseline(vectorizer, args.top_sentences)
     predictions, methods, sentence_hits = {}, Counter(), 0
     for example in dataset:
         result = baseline.answer(example["question"], example["context"], docs[question_to_paragraph[example["id"]]])

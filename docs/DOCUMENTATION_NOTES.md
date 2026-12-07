@@ -76,7 +76,12 @@ Cifrele oficiale sunt in `docs/EXPERIMENTS.md`; aici se pun tabelele finale si i
 _de completat: pe tip de intrebare, lungime pasaj, exemple concrete de greseli_
 
 ## 7. Demo
-_de completat: capturi de ecran din Gradio (ambele moduri) in `docs/figures/`_
+- `app/app.py` (Gradio 6), pornire `python -m app.app`.
+- Tab "Pasaj dat": pasaj + intrebare + model (DistilBERT / BERT-base / Baseline) -> raspuns, scor sau metoda baseline, timp, raspunsul evidentiat in pasaj. Exemple: 4 paragrafe SQuAD + unul propriu despre Universitatea din Craiova (toate cele 3 modele raspund "1947").
+- Tab "Open-domain": intrebare + k + reader -> raspuns, paragraful sursa evidentiat, tabel cu toti candidatii (articol, scor BM25, scor reader, raspuns). Lista celor 48 de articole din corpus.
+- Modelele se incarca la prima folosire si raman in memorie; dupa incarcare ~1-3 s/raspuns pe CPU.
+- Exemple de erori observate in demo (utile la analiza erorilor): "In what country is Normandy located?" -> "England" (paragraf #5 ales in locul celui corect); "Who designed the alternating current induction motor?" -> "Thomas Commerford Martin" (o persoana mentionata in paragraful despre Tesla); "Where did the Normans come from?" -> "French".
+- Capturi de ecran: `docs/figures/demo_passage.png`, `docs/figures/demo_open_domain.png` (_de facut de utilizator_)
 
 ## 8. Concluzii si limitari
 _de completat_
