@@ -18,7 +18,6 @@ Faza 7 — analiza erorilor (gata, de verificat de utilizator). Urmeaza Faza 8 �
 
 ## In lucru
 - Utilizatorul: verifica etichetele manuale din `results/error_analysis/errors_bert_sample_labels.csv`
-- Utilizatorul: capturi de ecran demo `docs/figures/demo_passage.png`, `docs/figures/demo_open_domain.png`
 
 ## Urmatorii pasi (de propus planul si de confirmat inainte de implementare)
 1. Faza 8 — README final (How to run) din DEPLOYMENT.md; sectiunea 8 "Concluzii si limitari" din DOCUMENTATION_NOTES; apoi documentatia finala

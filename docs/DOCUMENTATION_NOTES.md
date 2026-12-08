@@ -99,7 +99,7 @@ Exemple bune pentru documentatie:
 - Tab "Open-domain": intrebare + k + reader -> raspuns, paragraful sursa evidentiat, tabel cu toti candidatii (articol, scor BM25, scor reader, raspuns). Lista celor 48 de articole din corpus.
 - Modelele se incarca la prima folosire si raman in memorie; dupa incarcare ~1-3 s/raspuns pe CPU.
 - Exemple de erori observate in demo (utile la analiza erorilor): "In what country is Normandy located?" -> "England" (paragraf #5 ales in locul celui corect); "Who designed the alternating current induction motor?" -> "Thomas Commerford Martin" (o persoana mentionata in paragraful despre Tesla); "Where did the Normans come from?" -> "French". Folosite in `notebooks/error_analysis.ipynb`, sectiunea 6.
-- Capturi de ecran: `docs/figures/demo_passage.png`, `docs/figures/demo_open_domain.png` (_de facut de utilizator_)
+- Capturi de ecran: `docs/figures/demo_passage.png` (pasaj propriu despre Universitatea din Craiova, BERT-base -> "1947", 0,51 s), `docs/figures/demo_open_domain.png` ("Which NFL team won Super Bowl 50?", BM25 top-5 + DistilBERT -> "Denver" din paragraful #2, 1,15 s)
 
 ## 8. Concluzii si limitari
 _de completat_
@@ -118,6 +118,8 @@ _de completat_
 | `results_f1_by_question_type.png` | F1 baseline vs DistilBERT vs BERT pe tip de intrebare | 5. Rezultate | `notebooks/results.ipynb` |
 | `results_retriever_recall.png` | Recall@k TF-IDF (1-2 grame, unigrame) vs BM25 | 4.3 Retriever / 5. Rezultate | `notebooks/results.ipynb` |
 | `results_pipeline_topk.png` | pipeline BM25 + DistilBERT: Recall@k, EM, F1 vs k + limita superioara | 4.4 Pipeline / 5. Rezultate | `notebooks/results.ipynb` |
+| `demo_passage.png` | demo Gradio, tab "Pasaj dat" | 7. Demo | captura de ecran |
+| `demo_open_domain.png` | demo Gradio, tab "Open-domain" | 7. Demo | captura de ecran |
 | `errors_model_overlap.png` | ce combinatii de modele raspund exact corect la aceeasi intrebare | 6. Erori | `notebooks/error_analysis.ipynb` |
 | `errors_bert_categories.png` | categorii automate de erori BERT-base, pe tip de intrebare | 6. Erori | `notebooks/error_analysis.ipynb` |
 | `errors_bert_manual_sample.png` | 50 de greseli BERT-base etichetate manual | 6. Erori | `notebooks/error_analysis.ipynb` |
