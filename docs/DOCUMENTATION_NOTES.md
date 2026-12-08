@@ -1,5 +1,7 @@
 # DOCUMENTATION NOTES
 
+Documentatia finala (engleza, Word): `docs/NLP_QA_System_Documentation.docx`, 11 pagini, 9 figuri, 5 tabele. Figurile au textele in engleza.
+
 Material strans pe parcurs pentru documentatia finala. Se completeaza la fiecare etapa; la final se transforma in documentatie.
 Figurile se salveaza in `docs/figures/` (PNG, nume descriptive, ex. `eda_context_length.png`) si se listeaza mai jos.
 
@@ -132,6 +134,8 @@ Lucrari viitoare: BERT-base in pipeline, scor combinat retriever + reader, retri
 | `results_f1_by_question_type.png` | F1 baseline vs DistilBERT vs BERT pe tip de intrebare | 5. Rezultate | `notebooks/results.ipynb` |
 | `results_retriever_recall.png` | Recall@k TF-IDF (1-2 grame, unigrame) vs BM25 | 4.3 Retriever / 5. Rezultate | `notebooks/results.ipynb` |
 | `results_pipeline_topk.png` | pipeline BM25 + DistilBERT: Recall@k, EM, F1 vs k + limita superioara | 4.4 Pipeline / 5. Rezultate | `notebooks/results.ipynb` |
+| `architecture.png` | diagrama arhitecturii (pasaj dat + open-domain) | 1. Introducere | `notebooks/results.ipynb` |
+| `training_curves.png` | loss la antrenare + learning rate, DistilBERT si BERT-base | 4.2 Reader | `notebooks/results.ipynb` (din `results/training_log_*.json`) |
 | `demo_passage.png` | demo Gradio, tab "Pasaj dat" | 7. Demo | captura de ecran |
 | `demo_open_domain.png` | demo Gradio, tab "Open-domain" | 7. Demo | captura de ecran |
 | `errors_model_overlap.png` | ce combinatii de modele raspund exact corect la aceeasi intrebare | 6. Erori | `notebooks/error_analysis.ipynb` |

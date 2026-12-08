@@ -19,5 +19,5 @@ Cerintele temei si unde sunt acoperite in proiect. De verificat inainte de preda
 | Analiza erorilor | `src/qa/error_analysis.py`, `notebooks/error_analysis.ipynb` (suprapunere modele, granite why/how, categorii automate + 50 etichetate manual, surse de eroare in pipeline), 4 figuri `errors_*.png` | gata |
 | Demo | `app/app.py` (Gradio): pasaj dat (3 modele) + open-domain; capturi in `docs/figures/demo_*.png` | gata |
 | Rulabil pe laptopul profesorului | `README.md` (instalare + How to run), `docs/DEPLOYMENT.md`; testat intr-un venv nou pe o copie curata | gata |
-| Documentatie | `docs/DOCUMENTATION_NOTES.md` -> document final | in lucru |
+| Documentatie | `docs/NLP_QA_System_Documentation.docx` (engleza, 11 pagini), din `docs/DOCUMENTATION_NOTES.md` | gata |
 | Cod scris de la zero | tot `src/qa/`, `app/` | gata |

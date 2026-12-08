@@ -86,6 +86,7 @@ Fiecare antrenare/evaluare: data, model, hiperparametri, EM, F1, Recall@k, link 
 | timp antrenare | 1.764 s (~29 min) | 3.776 s (~63 min) |
 | timp total (cu evaluare + upload) | 1.901 s | 4.000 s |
 | train loss mediu | 1,317 | 1,111 |
+| loss primii 100 pasi / final epoca 1 / final | 5,89 / 1,08 / 0,90 | 5,81 / 1,01 / 0,71 |
 | EM / F1 | **77,61 / 85,55** | **81,22 / 88,54** |
 | literatura (referinta) | 77,7 / 85,8 (Sanh et al., 2019) | 80,8 / 88,5 (Devlin et al., 2019) |
 

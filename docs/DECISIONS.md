@@ -67,6 +67,11 @@ Jurnal de decizii. Format: data — decizie — motiv — alternative respinse.
 - **Motiv:** pornire rapida pe orice laptop (BERT-base inseamna 420 MB de descarcat, baseline-ul ~30 s de fit TF-IDF); comparatia baseline vs BERT pe aceeasi intrebare e utila la prezentare.
 - **Alternative respinse:** incarcarea tuturor modelelor la pornire (~3 min la prima rulare); demo separat pentru baseline.
 
+## 2026-12-08 — Jurnalele de antrenare copiate in repo; figurile in engleza
+- **Decizie:** `log_history` din `last-checkpoint/trainer_state.json` (HF Hub) e copiat in `results/training_log_*.json` si folosit pentru figura `training_curves.png`. Textele din toate figurile sunt in engleza (notebook-urile raman in romana). Documentatia finala e generata ca `.docx` (A4, ~11 pagini).
+- **Motiv:** profesorul e interesat de antrenare, iar curba de loss era doar pe Hub, in checkpoint-ul care putea fi sters; documentatia e in engleza.
+- **Alternative respinse:** re-antrenare cu logging separat (cost GPU fara castig).
+
 ## 2026-12-08 — Predare: engleza, requirements pe doua niveluri
 - **Decizie:** README, documentatia finala si interfata demo sunt in engleza; documentatia e scurta, cu accent pe dataset, antrenare, rezultate, grafice si erori (demo pe scurt). `requirements.txt` contine doar pachetele folosite direct, cu versiuni fixate; `requirements-lock.txt` pastreaza freeze-ul complet. torch se instaleaza intai din indexul CPU. In demo, `gr.HighlightedText` e inlocuit cu HTML simplu (`<mark>`).
 - **Motiv:** profesorul a aratat interes pentru antrenare, date si erori; freeze-ul cu `torch+cpu` si pachete Windows-only putea esua pe alt calculator; `HighlightedText` rupea cuvintele in paragrafele lungi.

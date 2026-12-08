@@ -3,7 +3,7 @@
 Ultima actualizare: 2026-12-08
 
 ## Faza curenta
-Faza 8 — finalizare. Aplicatia e gata (demo in engleza, requirements curatat, README in engleza, test de instalare curata). Urmeaza: documentatia finala (engleza, scurta), apoi pregatirea prezentarii.
+Faza 8 — finalizare: aplicatia si documentatia finala sunt gata. Urmeaza pregatirea prezentarii.
 
 ## Gata
 - Setup, docs, `data.py`, `eda.ipynb` (7 figuri), `preprocess.py`, `evaluate.py` (EM/F1 identic cu HF)
@@ -14,18 +14,17 @@ Faza 8 — finalizare. Aplicatia e gata (demo in engleza, requirements curatat, 
 - `pipeline.py`: `OpenDomainQA`; 500 intrebari, DistilBERT: EM/F1 57.2/65.8 (k=1), 62.8/69.8 (k=10), paragraf corect 74.6/83.6
 - `notebooks/results.ipynb`: reader, retriever, pipeline + 3 figuri `results_*.png`
 - `app/app.py`: `python -m app.app`, tab "Given passage" + tab "Open-domain" (interfata in engleza, raspuns evidentiat cu HTML)
+- `docs/NLP_QA_System_Documentation.docx` (engleza, 11 pagini, 9 figuri) + `training_curves.png`, `architecture.png`
 - `README.md` (engleza), `requirements.txt` (pachete directe) + `requirements-lock.txt` (freeze complet)
 - `error_analysis.py` + `notebooks/error_analysis.ipynb` + 4 figuri `errors_*.png`: 59% din greselile BERT sunt de granita; esantion manual 50 -> 44% acceptabile; in pipeline 63% din erori vin din reader, 16% din retriever
 
 ## In lucru
-- Utilizatorul: verifica etichetele manuale din `results/error_analysis/errors_bert_sample_labels.csv`
-- Utilizatorul: reface capturile demo (interfata e acum in engleza)
+- Utilizatorul: citeste documentatia si spune ce vrea schimbat
 
 ## Urmatorii pasi (de propus planul si de confirmat inainte de implementare)
-1. Documentatia finala in engleza, scurta: accent pe dataset/EDA, antrenare, rezultate, grafice, analiza erorilor; demo pe scurt la final. Format de confirmat (Word / PDF).
-2. Pregatirea prezentarii: parcurgem tot proiectul pas cu pas (termeni, antrenare, date, erori), apoi un speech. Fara slide-uri.
+1. Pregatirea prezentarii: parcurgem tot proiectul pas cu pas, cu accent pe dataset/EDA, antrenare, grafice si erori (demo scurt la final); explicam fiecare termen (fine-tuning, logits, cross-entropy, sliding window, offset mapping, EM/F1, TF-IDF, BM25, Recall@k). Apoi un speech. Fara slide-uri.
 
-Imbunatatiri optionale: pipeline cu BERT-base; scor combinat retriever + reader; retriever in doi pasi; reguli baseline "what year" -> DATE; stergere `last-checkpoint/` de pe HF.
+Imbunatatiri optionale: pipeline cu BERT-base; scor combinat retriever + reader; retriever in doi pasi; reguli baseline "what year" -> DATE; stergere `last-checkpoint/` de pe HF (jurnalul de antrenare e copiat in `results/`).
 
 ## Probleme deschise
 - Warning HF pe Windows despre symlinks; se poate ignora.
