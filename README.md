@@ -24,7 +24,7 @@ Given a question and a passage, the system extracts the answer span from the pas
 
 Open-domain pipeline (BM25 top-10 + DistilBERT, 500 questions): EM 62.8 / F1 69.8, against EM 74.6 / F1 83.6 when the reader gets the correct paragraph.
 
-Error analysis: 59% of BERT-base errors are boundary errors (answer span too long or too short); in a manually labelled sample of 50 errors, 46% would be accepted by a human. In the pipeline, most errors come from the reader (63%), not from the retriever (16%).
+Error analysis: 59% of BERT-base errors are boundary errors (answer span too long or too short); in a manually labelled sample of 50 errors, 44% would be accepted by a human. In the pipeline, most errors come from the reader (63%), not from the retriever (16%).
 
 Fine-tuned models on the Hugging Face Hub:
 - [dariurs/distilbert-base-uncased-squad](https://huggingface.co/dariurs/distilbert-base-uncased-squad)

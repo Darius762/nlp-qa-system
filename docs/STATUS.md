@@ -15,7 +15,7 @@ Faza 8 — finalizare. Aplicatia e gata (demo in engleza, requirements curatat, 
 - `notebooks/results.ipynb`: reader, retriever, pipeline + 3 figuri `results_*.png`
 - `app/app.py`: `python -m app.app`, tab "Given passage" + tab "Open-domain" (interfata in engleza, raspuns evidentiat cu HTML)
 - `README.md` (engleza), `requirements.txt` (pachete directe) + `requirements-lock.txt` (freeze complet)
-- `error_analysis.py` + `notebooks/error_analysis.ipynb` + 4 figuri `errors_*.png`: 59% din greselile BERT sunt de granita; esantion manual 50 -> 46% acceptabile; in pipeline 63% din erori vin din reader, 16% din retriever
+- `error_analysis.py` + `notebooks/error_analysis.ipynb` + 4 figuri `errors_*.png`: 59% din greselile BERT sunt de granita; esantion manual 50 -> 44% acceptabile; in pipeline 63% din erori vin din reader, 16% din retriever
 
 ## In lucru
 - Utilizatorul: verifica etichetele manuale din `results/error_analysis/errors_bert_sample_labels.csv`

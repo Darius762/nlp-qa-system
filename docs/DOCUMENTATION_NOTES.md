@@ -83,7 +83,7 @@ Cod: `src/qa/error_analysis.py` (tabel pe exemplu + categorii automate + surse d
 - Lungimea raspunsului: F1 BERT ~89 pana la 5 tokeni, 80 peste 5 tokeni.
 - Distractori: la greselile fara cuvinte comune cu raspuns entitate, 46% din predictii au acelasi tip NER (PERSON 42/66, DATE 25/30) -> modelul stie ce tip se cere, dar alege alta entitate din apropiere (liste de nume, mai multi ani).
 
-**Esantion manual (50 de greseli BERT-base):** boundary_ok 38%, boundary_bad 20%, misread_question 18%, distractor 16%, annotation 8%. Aproape jumatate din "greseli" (boundary_ok + annotation) ar fi acceptate de un om -> EM estimat ~90 in loc de 81,2 (doar orientativ, n = 50). Heuristica automata e consistenta cu etichetele manuale: toate granitele (29) cad in too_long / too_short / partial_overlap, 12 din 17 distractor / misread_question cad in wrong_*; nu poate insa separa granitele acceptabile de cele gresite.
+**Esantion manual (50 de greseli BERT-base):** boundary_ok 38%, boundary_bad 20%, misread_question 20%, distractor 16%, annotation 6%. 44% din "greseli" (boundary_ok + annotation) ar fi acceptate de un om -> EM estimat ~89,5 in loc de 81,2 (doar orientativ, n = 50). Heuristica automata e consistenta cu etichetele manuale: toate granitele (29) cad in too_long / too_short / partial_overlap, 13 din 18 distractor / misread_question cad in wrong_*; nu poate insa separa granitele acceptabile de cele gresite.
 Exemple bune pentru documentatie:
 - boundary_ok: "How did the Huguenots defend themselves?" -> "own militia" (ref. "their own militia")
 - boundary_bad: "When is the Warsaw Gallery Weekend held?" -> "September" (ref. "last weekend of September")
@@ -99,14 +99,14 @@ Exemple bune pentru documentatie:
 - Tab "Open-domain": intrebare + k + reader -> raspuns, paragraful sursa evidentiat, tabel cu toti candidatii (articol, scor BM25, scor reader, raspuns). Lista celor 48 de articole din corpus.
 - Modelele se incarca la prima folosire si raman in memorie; dupa incarcare ~1-3 s/raspuns pe CPU.
 - Exemple de erori observate in demo (utile la analiza erorilor): "In what country is Normandy located?" -> "England" (paragraf #5 ales in locul celui corect); "Who designed the alternating current induction motor?" -> "Thomas Commerford Martin" (o persoana mentionata in paragraful despre Tesla); "Where did the Normans come from?" -> "French". Folosite in `notebooks/error_analysis.ipynb`, sectiunea 6.
-- Capturi de ecran: `docs/figures/demo_passage.png` (pasaj propriu despre Universitatea din Craiova, BERT-base -> "1947", 0,51 s), `docs/figures/demo_open_domain.png` ("Which NFL team won Super Bowl 50?", BM25 top-5 + DistilBERT -> "Denver" din paragraful #2, 1,15 s)
+- Capturi de ecran: `docs/figures/demo_passage.png` (pasaj propriu despre Universitatea din Craiova, BERT-base -> "1947"), `docs/figures/demo_open_domain.png` ("When did Nikola Tesla die?", BM25 top-5 + DistilBERT -> "7 January 1943" din paragraful #2: BM25 pune pe locul 1 un paragraf fara raspuns, scor reader -10,42, iar reader-ul alege corect paragraful #2, scor 14,05). Interfata demo e in engleza.
 
 ## 8. Concluzii si limitari
 Concluzii:
 - Fine-tuning-ul BERT pe SQuAD aduce un salt de ~60 de puncte EM fata de baseline-ul clasic; baseline-ul gaseste propozitia buna (76%), dar nu stie granitele raspunsului.
 - BERT-base e cu ~3,6 EM peste DistilBERT, la dublul timpului de antrenare si inferenta; DistilBERT e un compromis bun pentru demo pe CPU.
 - BM25 e mai bun decat TF-IDF la toate valorile k; cu top-10 paragrafe pipeline-ul pierde ~12 EM fata de paragraful dat.
-- Majoritatea erorilor reader-ului sunt de granita, iar aproape jumatate ar fi acceptate de un om -> EM subestimeaza calitatea reala.
+- Majoritatea erorilor reader-ului sunt de granita, iar ~44% ar fi acceptate de un om -> EM subestimeaza calitatea reala.
 - In pipeline, reader-ul (nu retriever-ul) e sursa principala de erori.
 
 Limitari:

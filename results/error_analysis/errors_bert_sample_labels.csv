@@ -1,4 +1,4 @@
-id,question,bert_pred,auto_category,manual_category,note
+﻿id,question,bert_pred,auto_category,manual_category,note
 57107e6ca58dae1900cd69f5,How did the Huguenots defend themselves?,own militia,too_short,boundary_ok,"fara 'their', raspuns corect"
 57298ef11d04691400779531,What type of prime distribution is characterized about x/log x of numbers less than x?,asymptotic distribution of primes,too_long,boundary_ok,"adauga 'of primes', sens identic"
 5726808bdd62a815002e8778,What kind of markets did NBC Red serve?,"lesser importance than those served by NBC Red, which served the major cities",too_long,boundary_bad,"include tot contextul comparatiei, nu doar 'major cities'"
@@ -18,7 +18,7 @@ id,question,bert_pred,auto_category,manual_category,note
 57296977af94a219006aa3bd,What seldom mutates?,inverted repeats,partial_overlap,boundary_ok,'inverted repeats' = 'inverted repeat regions'
 5726e5ac708984140094d51f,What Peanuts special is Halloween-themed?,"Charlie Brown Christmas, include It's the Great Pumpkin, Charlie Brown and A Charlie Brown Thanksgiving",too_long,boundary_bad,include si alte titluri de specialuri
 56bf49993aeaaa14008c95b7,Where did the Panthers practice at for Super Bowl 50?,San Jose State practice facility and stayed at the San Jose Marriott,too_long,boundary_bad,adauga si hotelul (San Jose Marriott)
-5726f635dd62a815002e9657,What is another country that permits physicians to give out drugs from within their practice?,United Kingdom,wrong_sentence,annotation,UK e si el o tara valida in pasaj
+5726f635dd62a815002e9657,What is another country that permits physicians to give out drugs from within their practice?,United Kingdom,wrong_sentence,misread_question,"ignora 'another': UK e tara deja mentionata, se cere Austria"
 573403394776f419006616df,What success did Abercrombie gain out of the defeat at Carillon?,saved something,wrong_span_same_sentence,misread_question,'saved something' in loc de succesul concret
 5727cff1ff5b5019007d95c5,How great were the losses suffered in the the financial crisis of 2008-09 to Harvard endowment?,30%,too_short,boundary_ok,'30%' fata de '30% loss'
 5729723c6aef051400154eec,What do bundle sheath chloroplasts specialize in?,photosynthesis,wrong_sentence,misread_question,raspuns prea general (photosynthesis)
@@ -39,7 +39,7 @@ id,question,bert_pred,auto_category,manual_category,note
 5728661e2ca10214002da2ea,What kind of interethnic marriage became common in the Jin dynasty?,Interethnic marriage between Han and Jurchen,too_long,boundary_ok,adauga 'Interethnic marriage'
 5725bad5271a42140099d0c1,Why did the Shah of Iran gave an interview?,"""Of course [the price of oil] is going to rise",partial_overlap,annotation,"intrebare formulata ciudat, referinte inconsistente (inclusiv '.')"
 572ff935b2c2fd140056869d,What does a high tide risk near lands? ,huge areas of land into the sea,too_short,boundary_bad,"lipseste verbul 'tear', sens incomplet"
-56e1b00ce3433e14004230a1,"In the determination of complexity classes, what are two examples of types of Turing machines?",deterministic Turing machines,too_short,annotation,deterministic e si el un exemplu valid
+56e1b00ce3433e14004230a1,"In the determination of complexity classes, what are two examples of types of Turing machines?",deterministic Turing machines,too_short,annotation,"exemplu valid, dar unul singur din doi; referintele aleg arbitrar exemplele"
 5729f60caf94a219006aa6f0,Why does a lower level of economic growth occur due to high-end consumption?,human capital is neglected for high-end consumption,too_long,boundary_ok,adauga 'for high-end consumption'
 57286951ff5b5019007da211,What Goldman Sachs CEO is also an alumni of the University of Chicago?,Larry Ellison,wrong_span_same_sentence,distractor,"lista de alumni, alt CEO din aceeasi propozitie"
 56bec9133aeaaa14008c9448,Who was sacked as the first half clock expired?,DeMarcus Ware,wrong_span_same_sentence,distractor,confunda cine a fost sacked cu cine a facut sack (diateza pasiva)

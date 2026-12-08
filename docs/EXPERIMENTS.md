@@ -40,7 +40,7 @@ Fiecare antrenare/evaluare: data, model, hiperparametri, EM, F1, Recall@k, link 
 - Date: predictiile existente pe validation (baseline, DistilBERT, BERT-base) + predictiile pipeline-ului top-10 (500 intrebari, seed 42)
 - Suprapunere EM: niciun model corect 13,2%, doar baseline 1,0%, doar BERT 7,4%, doar DistilBERT 4,1%
 - BERT-base, 1.985 greseli: too_long 36,8%, too_short 22,3%, partial_overlap 9,3%, wrong_span_same_sentence 15,1%, wrong_sentence 16,5%
-- Esantion manual 50: boundary_ok 19, boundary_bad 10, misread_question 9, distractor 8, annotation 4 -> EM estimat ~90 daca se accepta granitele corecte
+- Esantion manual 50: boundary_ok 19, boundary_bad 10, misread_question 10, distractor 8, annotation 3 -> EM estimat ~89,5 daca se accepta granitele corecte
 - Pipeline top-10: corect 314, reader_error 117, wrong_paragraph_chosen 40, retriever_miss 29
 - Observatii: majoritatea erorilor reader-ului sunt de granita; in pipeline reader-ul e principala sursa de erori, nu retriever-ul.
 
