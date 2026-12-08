@@ -14,10 +14,10 @@ Cerintele temei si unde sunt acoperite in proiect. De verificat inainte de preda
 | NLTK folosit vizibil | Punkt sentence split, `word_tokenize`, PorterStemmer (EDA + baseline) | gata |
 | spaCy folosit vizibil | NER + noun chunks (EDA + baseline) | gata |
 | scikit-learn folosit vizibil | `TfidfVectorizer` in baseline si retriever, stopwords | gata |
-| Hugging Face folosit vizibil | `datasets` (gata), `transformers`, HF Hub | partial |
+| Hugging Face folosit vizibil | `datasets`, `transformers` (Trainer, tokenizer cu offset mapping), `evaluate`, HF Hub (modele publice) | gata |
 | Comparatie baseline vs DistilBERT vs BERT | `docs/EXPERIMENTS.md`, `notebooks/results.ipynb`, figura in `docs/figures/` | gata |
 | Analiza erorilor | `src/qa/error_analysis.py`, `notebooks/error_analysis.ipynb` (suprapunere modele, granite why/how, categorii automate + 50 etichetate manual, surse de eroare in pipeline), 4 figuri `errors_*.png` | gata |
 | Demo | `app/app.py` (Gradio): pasaj dat (3 modele) + open-domain; capturi in `docs/figures/demo_*.png` | gata |
-| Rulabil pe laptopul profesorului | `docs/DEPLOYMENT.md` | partial |
+| Rulabil pe laptopul profesorului | `README.md` (instalare + How to run), `docs/DEPLOYMENT.md`; testat intr-un venv nou pe o copie curata | gata |
 | Documentatie | `docs/DOCUMENTATION_NOTES.md` -> document final | in lucru |
-| Cod scris de la zero | tot `src/qa/` | in lucru |
+| Cod scris de la zero | tot `src/qa/`, `app/` | gata |

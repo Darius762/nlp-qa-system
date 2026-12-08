@@ -10,6 +10,7 @@ Cum se ruleaza proiectul pe alt calculator (ex. laptopul profesorului). Se actua
 - Spatiu pe disc: _de completat (dataset + modele)_
 
 ## Instalare
+Instructiunile pentru profesor sunt in `README.md` (engleza); aici e aceeasi procedura.
 
 Windows (PowerShell):
 ```powershell
@@ -17,20 +18,15 @@ git clone https://github.com/Darius762/nlp-qa-system.git
 cd nlp-qa-system
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 ```
 
-Linux / macOS:
-```bash
-git clone https://github.com/Darius762/nlp-qa-system.git
-cd nlp-qa-system
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+Linux / macOS: la fel, cu `python3 -m venv .venv` si `source .venv/bin/activate`.
 
 Note:
-- `requirements.txt` fixeaza `torch==2.14.1+cpu`; daca pip nu il gaseste, se instaleaza separat: `pip install torch --index-url https://download.pytorch.org/whl/cpu`, apoi restul.
+- `requirements.txt` contine doar pachetele folosite direct (versiuni fixate); `requirements-lock.txt` e freeze-ul complet al mediului de dezvoltare (Windows, Python 3.13).
+- torch se instaleaza intai din indexul CPU (descarcare mica); `torch==2.14.1` din `requirements.txt` e atunci deja satisfacut.
 - Modelul spaCy `en_core_web_sm` e inclus in `requirements.txt` ca link direct.
 - Resurse NLTK: `punkt_tab` (descarcat automat in cod cu `nltk.download("punkt_tab", quiet=True)`, ajunge in `%APPDATA%\nltk_data` pe Windows). Manual: `python -c "import nltk; nltk.download('punkt_tab')"`
 - Tokenizer-ul `distilbert-base-uncased` se descarca automat in `data/hf_cache` la prima rulare a EDA.
@@ -82,3 +78,4 @@ Nu sunt in git. Se descarca automat de pe Hugging Face Hub:
 | 2026-10-27 | Windows 10, CPU (dezvoltare) | 3.13.1 | `src.qa.preprocess`, `src.qa.baseline`, `src.qa.evaluate --check-hf` OK |
 | 2026-10-27 | Windows 10, CPU (dezvoltare) | 3.13.1 | `QAReader` cu modelul de pe Hub OK, `src.qa.retriever` OK, `results.ipynb` OK |
 | 2026-11-02 | Windows 10, CPU (dezvoltare) | 3.13.1 | `app.app` OK (ambele tab-uri, toate cele 3 modele, testat cu `gradio_client`) |
+| 2026-12-08 | Windows 10, CPU, venv nou + copie curata a repo-ului (fara `data/`), instalare dupa README | 3.13.1 | instalare ~10 min; `data`, `baseline --n-samples 200`, `reader --n-samples 50`, `retriever`, `pipeline --question`, `error_analysis`, import `app.app` OK, ~5 min in total; cifrele identice cu cele din `results/` |

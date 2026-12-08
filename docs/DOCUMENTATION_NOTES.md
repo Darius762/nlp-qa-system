@@ -24,7 +24,7 @@ Figurile se salveaza in `docs/figures/` (PNG, nume descriptive, ex. `eda_context
 ## 3. Pipeline (data loading -> preprocessing -> model -> evaluation)
 - Data loading: `src/qa/data.py`, cu subset reproductibil (seed) si corpus de paragrafe unice cu `paragraph_id`, plus maparea intrebare -> paragraf corect.
 - Preprocessing: `src/qa/preprocess.py` — normalizarea oficiala SQuAD a raspunsurilor, sentence split NLTK Punkt cu offset-uri de caractere, tokenizare NLTK + PorterStemmer pentru TF-IDF, tipul intrebarii (primul cuvant interogativ, cu "how many"/"how much" separat), eticheta NER a unui span.
-- Modele: _de completat_
+- Modele: `baseline.py` (TF-IDF + reguli NER), `reader.py` + `train.py` (DistilBERT / BERT-base fine-tuned), `retriever.py` (TF-IDF, BM25), `pipeline.py` (retriever + reader); detalii in sectiunea 4.
 - Evaluare: `src/qa/evaluate.py` — EM si F1 pe tokeni dupa normalizare, maxim peste raspunsurile de referinta; defalcare pe tip de intrebare si lungime pasaj (<100, 100-149, 150-199, >=200 cuvinte). Validat: rezultate identice cu metrica `squad` din HF `evaluate`.
 
 ## 4. Metode
@@ -102,7 +102,21 @@ Exemple bune pentru documentatie:
 - Capturi de ecran: `docs/figures/demo_passage.png` (pasaj propriu despre Universitatea din Craiova, BERT-base -> "1947", 0,51 s), `docs/figures/demo_open_domain.png` ("Which NFL team won Super Bowl 50?", BM25 top-5 + DistilBERT -> "Denver" din paragraful #2, 1,15 s)
 
 ## 8. Concluzii si limitari
-_de completat_
+Concluzii:
+- Fine-tuning-ul BERT pe SQuAD aduce un salt de ~60 de puncte EM fata de baseline-ul clasic; baseline-ul gaseste propozitia buna (76%), dar nu stie granitele raspunsului.
+- BERT-base e cu ~3,6 EM peste DistilBERT, la dublul timpului de antrenare si inferenta; DistilBERT e un compromis bun pentru demo pe CPU.
+- BM25 e mai bun decat TF-IDF la toate valorile k; cu top-10 paragrafe pipeline-ul pierde ~12 EM fata de paragraful dat.
+- Majoritatea erorilor reader-ului sunt de granita, iar aproape jumatate ar fi acceptate de un om -> EM subestimeaza calitatea reala.
+- In pipeline, reader-ul (nu retriever-ul) e sursa principala de erori.
+
+Limitari:
+- Corpusul open-domain are doar 2.067 paragrafe (validation), nu toata Wikipedia; intrebarile SQuAD au fost scrise privind paragraful, deci suprapunerea lexicala favorizeaza BM25.
+- SQuAD v1.1 are mereu raspuns in pasaj; sistemul nu stie sa spuna "nu exista raspuns" (SQuAD v2.0).
+- Doar engleza; fara tuning de hiperparametri (setari standard din literatura).
+- Pipeline-ul a fost evaluat pe 500 de intrebari si doar cu DistilBERT (cost pe CPU).
+- Etichetarea manuala a erorilor e pe 50 de exemple, deci procentele sunt orientative.
+
+Lucrari viitoare: BERT-base in pipeline, scor combinat retriever + reader, retriever dens (DPR) sau in doi pasi (articol -> paragraf), SQuAD v2.0.
 
 ## Figuri
 

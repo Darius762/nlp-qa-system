@@ -3,7 +3,7 @@
 Ultima actualizare: 2026-12-08
 
 ## Faza curenta
-Faza 7 — analiza erorilor (gata, de verificat de utilizator). Urmeaza Faza 8 — README final si documentatie.
+Faza 8 — finalizare. Aplicatia e gata (demo in engleza, requirements curatat, README in engleza, test de instalare curata). Urmeaza: documentatia finala (engleza, scurta), apoi pregatirea prezentarii.
 
 ## Gata
 - Setup, docs, `data.py`, `eda.ipynb` (7 figuri), `preprocess.py`, `evaluate.py` (EM/F1 identic cu HF)
@@ -13,18 +13,19 @@ Faza 7 — analiza erorilor (gata, de verificat de utilizator). Urmeaza Faza 8 �
 - `retriever.py`: BM25 R@1 75.05 / R@5 91.37 / R@20 96.52; TF-IDF R@1 72.07 / R@5 89.91
 - `pipeline.py`: `OpenDomainQA`; 500 intrebari, DistilBERT: EM/F1 57.2/65.8 (k=1), 62.8/69.8 (k=10), paragraf corect 74.6/83.6
 - `notebooks/results.ipynb`: reader, retriever, pipeline + 3 figuri `results_*.png`
-- `app/app.py`: `python -m app.app`, tab "Pasaj dat" + tab "Open-domain"
+- `app/app.py`: `python -m app.app`, tab "Given passage" + tab "Open-domain" (interfata in engleza, raspuns evidentiat cu HTML)
+- `README.md` (engleza), `requirements.txt` (pachete directe) + `requirements-lock.txt` (freeze complet)
 - `error_analysis.py` + `notebooks/error_analysis.ipynb` + 4 figuri `errors_*.png`: 59% din greselile BERT sunt de granita; esantion manual 50 -> 46% acceptabile; in pipeline 63% din erori vin din reader, 16% din retriever
 
 ## In lucru
 - Utilizatorul: verifica etichetele manuale din `results/error_analysis/errors_bert_sample_labels.csv`
+- Utilizatorul: reface capturile demo (interfata e acum in engleza)
 
 ## Urmatorii pasi (de propus planul si de confirmat inainte de implementare)
-1. Faza 8 — README final (How to run) din DEPLOYMENT.md; sectiunea 8 "Concluzii si limitari" din DOCUMENTATION_NOTES; apoi documentatia finala
-2. Decizie la README: cum instaleaza profesorul torch (vezi Probleme deschise)
+1. Documentatia finala in engleza, scurta: accent pe dataset/EDA, antrenare, rezultate, grafice, analiza erorilor; demo pe scurt la final. Format de confirmat (Word / PDF).
+2. Pregatirea prezentarii: parcurgem tot proiectul pas cu pas (termeni, antrenare, date, erori), apoi un speech. Fara slide-uri.
 
-Imbunatatiri propuse (optionale), in ordinea data de analiza erorilor: pipeline cu BERT-base (reader-ul e sursa principala de erori); scor combinat retriever + reader (40/500 raspunsuri luate din paragraful gresit); retriever in doi pasi articol -> paragraf; reguli baseline "what year/date" -> DATE; stergere `last-checkpoint/` de pe HF.
+Imbunatatiri optionale: pipeline cu BERT-base; scor combinat retriever + reader; retriever in doi pasi; reguli baseline "what year" -> DATE; stergere `last-checkpoint/` de pe HF.
 
 ## Probleme deschise
-- `requirements.txt` contine `torch==2.14.1+cpu` si pachete doar locale; pentru Colab exista `requirements-colab.txt`. De decis la README cum instaleaza profesorul torch.
 - Warning HF pe Windows despre symlinks; se poate ignora.

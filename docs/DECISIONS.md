@@ -67,6 +67,11 @@ Jurnal de decizii. Format: data — decizie — motiv — alternative respinse.
 - **Motiv:** pornire rapida pe orice laptop (BERT-base inseamna 420 MB de descarcat, baseline-ul ~30 s de fit TF-IDF); comparatia baseline vs BERT pe aceeasi intrebare e utila la prezentare.
 - **Alternative respinse:** incarcarea tuturor modelelor la pornire (~3 min la prima rulare); demo separat pentru baseline.
 
+## 2026-12-08 — Predare: engleza, requirements pe doua niveluri
+- **Decizie:** README, documentatia finala si interfata demo sunt in engleza; documentatia e scurta, cu accent pe dataset, antrenare, rezultate, grafice si erori (demo pe scurt). `requirements.txt` contine doar pachetele folosite direct, cu versiuni fixate; `requirements-lock.txt` pastreaza freeze-ul complet. torch se instaleaza intai din indexul CPU. In demo, `gr.HighlightedText` e inlocuit cu HTML simplu (`<mark>`).
+- **Motiv:** profesorul a aratat interes pentru antrenare, date si erori; freeze-ul cu `torch+cpu` si pachete Windows-only putea esua pe alt calculator; `HighlightedText` rupea cuvintele in paragrafele lungi.
+- **Alternative respinse:** doar freeze-ul cu `+cpu` scos (fragil intre platforme); documentatie in romana.
+
 ## 2026-12-08 — Analiza erorilor: categorii automate + esantion etichetat manual
 - **Decizie:** toate greselile BERT-base (EM = 0) primesc o categorie automata dupa raspunsul de referinta cel mai apropiat (too_long, too_short, partial_overlap, wrong_span_same_sentence, wrong_sentence) plus tipul NER spaCy al predictiei si al raspunsului; 50 de greseli (seed 42) sunt etichetate manual (boundary_ok, boundary_bad, distractor, misread_question, annotation), de Claude, verificate de utilizator. Etichetele manuale sunt intr-un fisier separat, ca rularea modulului sa nu le suprascrie. Erorile pipeline-ului se impart dupa rangul BM25 al paragrafului corect si dupa raspunsul DistilBERT pe paragraful corect, fara a rula din nou reader-ul.
 - **Motiv:** categoriile automate acopera tot setul si se pot reproduce; cele manuale spun daca o greseala e reala sau doar de granita, ceea ce automat nu se poate decide. Pozitia predictiei e aproximata prin prima aparitie a textului in pasaj (predictiile sunt salvate ca text).
