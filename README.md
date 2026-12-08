@@ -11,6 +11,8 @@ Given a question and a passage, the system extracts the answer span from the pas
 
 ## Results (SQuAD v1.1 validation, 10,570 questions)
 
+The full report (dataset, training, results, error analysis) is in [docs/NLP_QA_System_Documentation.docx](docs/NLP_QA_System_Documentation.docx).
+
 | Model | EM | F1 |
 |---|---|---|
 | Baseline (TF-IDF + spaCy NER) | 18.98 | 24.68 |
@@ -96,5 +98,5 @@ src/qa/
 app/app.py           Gradio demo
 notebooks/           EDA, results, error analysis, Colab training
 results/             predictions and metrics
-docs/                project notes, experiments, decisions, figures
+docs/                final documentation (Word) and figures
 ```
