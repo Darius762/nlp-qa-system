@@ -1,0 +1,51 @@
+id,question,bert_pred,auto_category,manual_category,note
+57107e6ca58dae1900cd69f5,How did the Huguenots defend themselves?,own militia,too_short,boundary_ok,"fara 'their', raspuns corect"
+57298ef11d04691400779531,What type of prime distribution is characterized about x/log x of numbers less than x?,asymptotic distribution of primes,too_long,boundary_ok,"adauga 'of primes', sens identic"
+5726808bdd62a815002e8778,What kind of markets did NBC Red serve?,"lesser importance than those served by NBC Red, which served the major cities",too_long,boundary_bad,"include tot contextul comparatiei, nu doar 'major cities'"
+572754b5dd62a815002e9b46,When did ABC adopt it's iconic circle logo?,1943,wrong_sentence,distractor,alt an din paragraf (1943 = crearea retelei)
+572647e2dd62a815002e805d,What did NSFNET promote,to promote advanced research and education networking in the United States,too_long,boundary_ok,adauga 'to promote'
+56bec0353aeaaa14008c934f,"What will the ""50"" given to the Super Bowl winner weigh in pounds?",33 lb,too_long,boundary_ok,'33 lb' fata de '33'; intrebarea e ambigua (33 sau 66)
+56f851b1a6d7ea1400e1755d,What did Luther deny the rebels?,laid down their weapons,wrong_span_same_sentence,misread_question,"raspunde ce au facut rebelii, nu ce le-a refuzat Luther"
+57263ea0271a42140099d7c6,What did DECnet phase 2 become ,open standards with published specifications,too_long,boundary_ok,"fraza mai lunga, contine 'open standards'"
+5726431aec44d21400f3dd17,Gateways allowed private companies to do what ,build their own dedicated networks,partial_overlap,misread_question,"ignora 'gateways', alege alta propozitie"
+572971af6aef051400154ee0,What effect does rubisco's flaw have?,it has trouble distinguishing between carbon dioxide and oxygen,partial_overlap,misread_question,"da defectul, nu efectul lui"
+5728eef92ca10214002daab3,What type of plea is sometimes taken as an act of disobedience?,civil disobedients,wrong_sentence,misread_question,"se cere un tip de plea, raspunde cu persoane"
+57302e45947a6a140053d22e,What's the party's take on Muslim history?,focus on the Caliphate,wrong_span_same_sentence,misread_question,"alege tema partidului, nu viziunea asupra istoriei"
+56e7788200c9c71400d77183,What is the NASUWT?,Teachers in Wales can be registered members of trade unions,too_long,boundary_bad,propozitie intreaga in loc de 'trade unions'
+5725c91e38643c19005accee,What were the fossils that were found to represent ctenphores missing that current ctenphora have?,no tentacles but many more comb-rows,too_long,boundary_bad,"adauga 'many more comb-rows', informatie in plus"
+572691545951b619008f76e3,How are decisions made on behave of the EU made?,by a simple majority vote,too_long,boundary_ok,adauga 'by a'
+572811434b864d190016438d,Who were the secondary companions of the Ninth and Tenth Doctors?,"Rose Tyler (Billie Piper), Martha Jones (Freema Agyeman), and Donna Noble",partial_overlap,distractor,"lista companionilor principali, nu a celor secundari"
+57296977af94a219006aa3bd,What seldom mutates?,inverted repeats,partial_overlap,boundary_ok,'inverted repeats' = 'inverted repeat regions'
+5726e5ac708984140094d51f,What Peanuts special is Halloween-themed?,"Charlie Brown Christmas, include It's the Great Pumpkin, Charlie Brown and A Charlie Brown Thanksgiving",too_long,boundary_bad,include si alte titluri de specialuri
+56bf49993aeaaa14008c95b7,Where did the Panthers practice at for Super Bowl 50?,San Jose State practice facility and stayed at the San Jose Marriott,too_long,boundary_bad,adauga si hotelul (San Jose Marriott)
+5726f635dd62a815002e9657,What is another country that permits physicians to give out drugs from within their practice?,United Kingdom,wrong_sentence,annotation,UK e si el o tara valida in pasaj
+573403394776f419006616df,What success did Abercrombie gain out of the defeat at Carillon?,saved something,wrong_span_same_sentence,misread_question,'saved something' in loc de succesul concret
+5727cff1ff5b5019007d95c5,How great were the losses suffered in the the financial crisis of 2008-09 to Harvard endowment?,30%,too_short,boundary_ok,'30%' fata de '30% loss'
+5729723c6aef051400154eec,What do bundle sheath chloroplasts specialize in?,photosynthesis,wrong_sentence,misread_question,raspuns prea general (photosynthesis)
+5726bf135951b619008f7cec,Which empire bordered the Mongol Empire to the west in 1218?,Khwarezmia,wrong_span_same_sentence,annotation,"Khwarezmia = Khwarezmid Empire, alt nume"
+56e0e5f37aa994140058e78e,What caused the delay during the development of the AC motor.,the financial strain of buying up patents,too_short,boundary_ok,"fraza mai lunga, contine 'financial strain'"
+572f567cb2c2fd1400568042,Where does the Rhine river's measurement end?,Hoek van Holland (1036.20 km),too_long,boundary_ok,adauga lungimea in km
+572fdbb004bcaa1900d76dd9,"When the election produced an SNP majority government, what was it the first occurrence of?",the first time in the Scottish Parliament,wrong_span_same_sentence,misread_question,"raspunde 'unde', nu 'a cui premiera'"
+5733a2a9d058e614000b5f2c,When is the Warsaw Gallery Weekend held?,September,too_short,boundary_bad,'September' in loc de 'last weekend of September'
+5729feaf6aef051400155188,How many square kilometres of the Amazon forest was lost by 1991?,"587,000",too_short,distractor,"alege 587,000 (anul 2000) in loc de 415,000 (1991)"
+5728fb6a1d04691400778ef5,What needs to be avoided with civil disobedience?,attribution,wrong_sentence,misread_question,cuvant fara legatura cu intrebarea
+57300ec0947a6a140053d006,What did the conflict galvanize Muslims around the world to do?,send aid,too_short,boundary_bad,doar prima jumatate a raspunsului
+56f855caaef2371900625ff6,What did Luther fear to cause him to avoid marriage?,vows of celibacy,partial_overlap,distractor,"celibatul, motiv plauzibil dar nu cel cerut"
+56f811bdaef2371900625da3,What were the papal legate's orders from the Pope?,to arrest Luther if he failed to recant,too_long,boundary_ok,adauga conditia 'if he failed to recant'
+572872dd2ca10214002da380,Who invented the first nuclear reactor?,Arthur H. Compton,wrong_span_same_sentence,distractor,"lista de nume, persoana de langa cea corecta"
+56e0ff5dcd28a01900c673fc,What happened to the dynamos in the power station?,burned out,too_short,boundary_ok,lipseste 'repeatedly'
+57299021af94a219006aa50d,"As of February 2011, how many numbers has Goldbach's conjecture been proven to?",up to n = 2 · 1017,too_short,boundary_ok,adauga 'up to'
+572629c6271a42140099d6a5,What did Davies want to build ,a nationwide network in the UK,too_short,boundary_ok,adauga 'in the UK'
+5728661e2ca10214002da2ea,What kind of interethnic marriage became common in the Jin dynasty?,Interethnic marriage between Han and Jurchen,too_long,boundary_ok,adauga 'Interethnic marriage'
+5725bad5271a42140099d0c1,Why did the Shah of Iran gave an interview?,"""Of course [the price of oil] is going to rise",partial_overlap,annotation,"intrebare formulata ciudat, referinte inconsistente (inclusiv '.')"
+572ff935b2c2fd140056869d,What does a high tide risk near lands? ,huge areas of land into the sea,too_short,boundary_bad,"lipseste verbul 'tear', sens incomplet"
+56e1b00ce3433e14004230a1,"In the determination of complexity classes, what are two examples of types of Turing machines?",deterministic Turing machines,too_short,annotation,deterministic e si el un exemplu valid
+5729f60caf94a219006aa6f0,Why does a lower level of economic growth occur due to high-end consumption?,human capital is neglected for high-end consumption,too_long,boundary_ok,adauga 'for high-end consumption'
+57286951ff5b5019007da211,What Goldman Sachs CEO is also an alumni of the University of Chicago?,Larry Ellison,wrong_span_same_sentence,distractor,"lista de alumni, alt CEO din aceeasi propozitie"
+56bec9133aeaaa14008c9448,Who was sacked as the first half clock expired?,DeMarcus Ware,wrong_span_same_sentence,distractor,confunda cine a fost sacked cu cine a facut sack (diateza pasiva)
+57263eaa38643c19005ad374,What does ctenophora mean in Greek?,comb' and φέρω pherō 'carry,too_short,boundary_ok,lipsesc cuvintele grecesti de la inceput
+56e75a9037bdd419002c3ec9,Where does the pupil remain while in detention,It requires the pupil to remain in school at a given time in the school day,too_long,boundary_bad,propozitie intreaga in loc de 'school'
+56becb823aeaaa14008c948f,Who is the only quarterback to win a Super Bowl with two teams?,Gary Kubiak,wrong_span_same_sentence,distractor,"alta persoana din aceeasi propozitie (antrenor, nu quarterback)"
+572995d46aef051400154fe9,"According to Fermat's theorem, what period does 1/p always have assuming p is prime that is not 2 or 5?",a divisor of p − 1,too_long,boundary_bad,doar a doua varianta din 'p - 1 or a divisor of p - 1'
+5729f3883f37b319004785f4,What does Kuznets' curve predict about income inequality given time?,income inequality will eventually decrease,too_long,boundary_ok,adauga 'income inequality will'
+5726559edd62a815002e81ca,How many people died in the outbreak of 1471?,as much as 10–15% of the population,too_long,boundary_ok,adauga 'as much as'

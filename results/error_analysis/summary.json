@@ -1,0 +1,48 @@
+{
+  "model": "bert",
+  "errors": 1985,
+  "auto_categories": [
+    [
+      "too_long",
+      731
+    ],
+    [
+      "too_short",
+      443
+    ],
+    [
+      "wrong_sentence",
+      327
+    ],
+    [
+      "wrong_span_same_sentence",
+      299
+    ],
+    [
+      "partial_overlap",
+      185
+    ]
+  ],
+  "same_entity_type_share": 79.14,
+  "model_overlap_em": {
+    "distilbert+bert": 5961,
+    "baseline+distilbert+bert": 1761,
+    "none": 1397,
+    "bert": 777,
+    "distilbert": 429,
+    "baseline": 107,
+    "baseline+bert": 86,
+    "baseline+distilbert": 52
+  },
+  "pipeline": {
+    "k": 10,
+    "questions": 500,
+    "sources": {
+      "correct": 314,
+      "reader_error": 117,
+      "wrong_paragraph_chosen": 40,
+      "retriever_miss": 29
+    }
+  },
+  "seconds": 41
+}

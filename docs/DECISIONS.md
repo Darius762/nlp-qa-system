@@ -67,6 +67,11 @@ Jurnal de decizii. Format: data — decizie — motiv — alternative respinse.
 - **Motiv:** pornire rapida pe orice laptop (BERT-base inseamna 420 MB de descarcat, baseline-ul ~30 s de fit TF-IDF); comparatia baseline vs BERT pe aceeasi intrebare e utila la prezentare.
 - **Alternative respinse:** incarcarea tuturor modelelor la pornire (~3 min la prima rulare); demo separat pentru baseline.
 
+## 2026-12-08 — Analiza erorilor: categorii automate + esantion etichetat manual
+- **Decizie:** toate greselile BERT-base (EM = 0) primesc o categorie automata dupa raspunsul de referinta cel mai apropiat (too_long, too_short, partial_overlap, wrong_span_same_sentence, wrong_sentence) plus tipul NER spaCy al predictiei si al raspunsului; 50 de greseli (seed 42) sunt etichetate manual (boundary_ok, boundary_bad, distractor, misread_question, annotation), de Claude, verificate de utilizator. Etichetele manuale sunt intr-un fisier separat, ca rularea modulului sa nu le suprascrie. Erorile pipeline-ului se impart dupa rangul BM25 al paragrafului corect si dupa raspunsul DistilBERT pe paragraful corect, fara a rula din nou reader-ul.
+- **Motiv:** categoriile automate acopera tot setul si se pot reproduce; cele manuale spun daca o greseala e reala sau doar de granita, ceea ce automat nu se poate decide. Pozitia predictiei e aproximata prin prima aparitie a textului in pasaj (predictiile sunt salvate ca text).
+- **Alternative respinse:** doar etichetare manuala (nu acopera tot setul); reantrenarea reader-ului sau rularea din nou cu offset-uri (cost fara castig pentru analiza).
+
 ## 2026-10-27 — Checkpoint-urile intermediare de pe HF Hub nu mai sunt necesare
 - **Decizie:** folderul `last-checkpoint/` din `dariurs/distilbert-base-uncased-squad` si `dariurs/bert-base-uncased-squad` poate fi sters.
 - **Motiv:** contine doar starea pentru reluarea antrenarii (optimizer, scheduler, rng); antrenarea s-a terminat, modelul final e in radacina repo-ului si din el se incarca tot (`QAReader`, demo). Repo-ul devine mai mic pentru descarcare.

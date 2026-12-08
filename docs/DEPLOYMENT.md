@@ -66,6 +66,7 @@ Nu sunt in git. Se descarca automat de pe Hugging Face Hub:
 | Retriever | `python -m src.qa.retriever` (doar BM25: `--methods bm25`) | ~45 s (index 3-4 s per metoda) | `results/retriever_metrics.json` |
 | Pipeline (o intrebare) | `python -m src.qa.pipeline --question "Which NFL team won Super Bowl 50?"` | ~10 s (incarcare) + ~1-2 s | raspuns + candidatii din top-k |
 | Pipeline (evaluare) | `python -m src.qa.pipeline --n-samples 500` (test rapid: `--n-samples 20`) | ~4 s/intrebare la k=10 (500: ~30 min) | `results/pipeline_bm25_<reader>_metrics.json` |
+| Analiza erorilor | `python -m src.qa.error_analysis`, apoi `notebooks/error_analysis.ipynb`, Run All | ~40 s (spaCy pe pasajele greselilor + index BM25); notebook < 10 s | `results/error_analysis/*.csv`, `summary.json`, `docs/figures/errors_*.png` |
 | Demo Gradio | `python -m app.app` -> deschide http://127.0.0.1:7860 (link public temporar: `--share`; alt port: `--port 7861`) | pornire ~15 s; prima folosire BERT-base ~2 min (descarca 420 MB), baseline ~50 s (TF-IDF pe train); apoi ~1-3 s/raspuns | interfata web cu 2 tab-uri |
 
 ## Probleme cunoscute

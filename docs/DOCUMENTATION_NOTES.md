@@ -73,14 +73,32 @@ Cifrele oficiale sunt in `docs/EXPERIMENTS.md`; aici se pun tabelele finale si i
 - Lungimea pasajului nu conteaza (variatie < 1,5 F1) -> sliding window-ul nu pierde informatie.
 
 ## 6. Analiza erorilor
-_de completat: pe tip de intrebare, lungime pasaj, exemple concrete de greseli_
+Cod: `src/qa/error_analysis.py` (tabel pe exemplu + categorii automate + surse de eroare in pipeline), `notebooks/error_analysis.ipynb` (tabele, exemple, figuri). 50 de greseli BERT-base (seed 42) etichetate manual in `results/error_analysis/errors_bert_sample_labels.csv`.
+
+**Suprapunere intre modele (EM, 10.570 intrebari):** DistilBERT + BERT corecte 56,4%, toate trei 16,7%, niciunul 13,2%, doar BERT 7,4%, doar DistilBERT 4,1%, doar baseline 1,0%. Cand baseline-ul are dreptate si BERT nu (159 de cazuri), BERT are de obicei raspunsul, dar cu granite prea largi (ex. "microscopic analysis of oriented thin sections of geologic samples" vs "microscopic analysis").
+
+**Categorii automate (1.985 greseli BERT-base):** too_long 36,8%, too_short 22,3%, partial_overlap 9,3%, wrong_span_same_sentence 15,1%, wrong_sentence 16,5%. 68% din greseli au F1 > 0.
+- Why / how / other: F1 - EM = 23 / 15 / 19 puncte (who, when: 3-4) -> raspunsuri-fraza fara limite clare.
+- How many / how much: too_short ~40% (se pierde unitatea sau un capat de interval, ex. "587,000" din "415,000 to 587,000").
+- Lungimea raspunsului: F1 BERT ~89 pana la 5 tokeni, 80 peste 5 tokeni.
+- Distractori: la greselile fara cuvinte comune cu raspuns entitate, 46% din predictii au acelasi tip NER (PERSON 42/66, DATE 25/30) -> modelul stie ce tip se cere, dar alege alta entitate din apropiere (liste de nume, mai multi ani).
+
+**Esantion manual (50 de greseli BERT-base):** boundary_ok 38%, boundary_bad 20%, misread_question 18%, distractor 16%, annotation 8%. Aproape jumatate din "greseli" (boundary_ok + annotation) ar fi acceptate de un om -> EM estimat ~90 in loc de 81,2 (doar orientativ, n = 50). Heuristica automata e consistenta cu etichetele manuale: toate granitele (29) cad in too_long / too_short / partial_overlap, 12 din 17 distractor / misread_question cad in wrong_*; nu poate insa separa granitele acceptabile de cele gresite.
+Exemple bune pentru documentatie:
+- boundary_ok: "How did the Huguenots defend themselves?" -> "own militia" (ref. "their own militia")
+- boundary_bad: "When is the Warsaw Gallery Weekend held?" -> "September" (ref. "last weekend of September")
+- distractor: "Who invented the first nuclear reactor?" -> "Arthur H. Compton" (lista de nume, ref. "Enrico Fermi"); "Who was sacked as the first half clock expired?" -> "DeMarcus Ware" (diateza pasiva, ref. "Newton")
+- misread_question: "What effect does rubisco's flaw have?" -> da defectul, nu efectul
+- annotation: "Which empire bordered the Mongol Empire...?" -> "Khwarezmia" (ref. "Khwarezmid Empire", acelasi lucru)
+
+**Pipeline (BM25 top-10 + DistilBERT, 500 intrebari):** corect 62,8%; din greseli: reader_error 63% (DistilBERT greseste si pe paragraful corect), wrong_paragraph_chosen 22% (raspuns corect pe paragraful corect, dar alt paragraf primeste scor mai mare, ex. "When did Sunday Night Football premiere on NBC?" -> "October 27, 1954"), retriever_miss 16%. La retriever_miss, articolul corect e in top-10 in 79% din cazuri (rang median al paragrafului 29). Concluzie: reader-ul e gatul de sticla, nu retriever-ul; urmeaza scorul combinat, apoi retriever-ul (cautare in doi pasi articol -> paragraf).
 
 ## 7. Demo
 - `app/app.py` (Gradio 6), pornire `python -m app.app`.
 - Tab "Pasaj dat": pasaj + intrebare + model (DistilBERT / BERT-base / Baseline) -> raspuns, scor sau metoda baseline, timp, raspunsul evidentiat in pasaj. Exemple: 4 paragrafe SQuAD + unul propriu despre Universitatea din Craiova (toate cele 3 modele raspund "1947").
 - Tab "Open-domain": intrebare + k + reader -> raspuns, paragraful sursa evidentiat, tabel cu toti candidatii (articol, scor BM25, scor reader, raspuns). Lista celor 48 de articole din corpus.
 - Modelele se incarca la prima folosire si raman in memorie; dupa incarcare ~1-3 s/raspuns pe CPU.
-- Exemple de erori observate in demo (utile la analiza erorilor): "In what country is Normandy located?" -> "England" (paragraf #5 ales in locul celui corect); "Who designed the alternating current induction motor?" -> "Thomas Commerford Martin" (o persoana mentionata in paragraful despre Tesla); "Where did the Normans come from?" -> "French".
+- Exemple de erori observate in demo (utile la analiza erorilor): "In what country is Normandy located?" -> "England" (paragraf #5 ales in locul celui corect); "Who designed the alternating current induction motor?" -> "Thomas Commerford Martin" (o persoana mentionata in paragraful despre Tesla); "Where did the Normans come from?" -> "French". Folosite in `notebooks/error_analysis.ipynb`, sectiunea 6.
 - Capturi de ecran: `docs/figures/demo_passage.png`, `docs/figures/demo_open_domain.png` (_de facut de utilizator_)
 
 ## 8. Concluzii si limitari
@@ -100,6 +118,10 @@ _de completat_
 | `results_f1_by_question_type.png` | F1 baseline vs DistilBERT vs BERT pe tip de intrebare | 5. Rezultate | `notebooks/results.ipynb` |
 | `results_retriever_recall.png` | Recall@k TF-IDF (1-2 grame, unigrame) vs BM25 | 4.3 Retriever / 5. Rezultate | `notebooks/results.ipynb` |
 | `results_pipeline_topk.png` | pipeline BM25 + DistilBERT: Recall@k, EM, F1 vs k + limita superioara | 4.4 Pipeline / 5. Rezultate | `notebooks/results.ipynb` |
+| `errors_model_overlap.png` | ce combinatii de modele raspund exact corect la aceeasi intrebare | 6. Erori | `notebooks/error_analysis.ipynb` |
+| `errors_bert_categories.png` | categorii automate de erori BERT-base, pe tip de intrebare | 6. Erori | `notebooks/error_analysis.ipynb` |
+| `errors_bert_manual_sample.png` | 50 de greseli BERT-base etichetate manual | 6. Erori | `notebooks/error_analysis.ipynb` |
+| `errors_pipeline_sources.png` | sursa erorilor in pipeline (reader / paragraf gresit / retriever) | 4.4 Pipeline / 6. Erori | `notebooks/error_analysis.ipynb` |
 
 ## Observatii de mentionat in documentatie
 - Antrenarea s-a facut pe Colab (T4); local doar CPU, deci local s-a testat pe subseturi mici.

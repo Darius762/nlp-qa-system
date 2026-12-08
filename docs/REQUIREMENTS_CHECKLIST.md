@@ -16,7 +16,7 @@ Cerintele temei si unde sunt acoperite in proiect. De verificat inainte de preda
 | scikit-learn folosit vizibil | `TfidfVectorizer` in baseline si retriever, stopwords | gata |
 | Hugging Face folosit vizibil | `datasets` (gata), `transformers`, HF Hub | partial |
 | Comparatie baseline vs DistilBERT vs BERT | `docs/EXPERIMENTS.md`, `notebooks/results.ipynb`, figura in `docs/figures/` | gata |
-| Analiza erorilor | notebook / `evaluate.py` | de facut |
+| Analiza erorilor | `src/qa/error_analysis.py`, `notebooks/error_analysis.ipynb` (suprapunere modele, granite why/how, categorii automate + 50 etichetate manual, surse de eroare in pipeline), 4 figuri `errors_*.png` | gata |
 | Demo | `app/app.py` (Gradio): pasaj dat (3 modele) + open-domain; capturi de ecran de facut | partial |
 | Rulabil pe laptopul profesorului | `docs/DEPLOYMENT.md` | partial |
 | Documentatie | `docs/DOCUMENTATION_NOTES.md` -> document final | in lucru |
